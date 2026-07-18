@@ -1,84 +1,160 @@
-import { FaGithub, FaLinkedin, FaEnvelope, FaPhone } from "react-icons/fa";
+import { useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
+
+import {
+  FaGithub,
+  FaLinkedin,
+  FaEnvelope,
+  FaPhone,
+  FaMapMarkerAlt,
+  FaPaperPlane,
+} from "react-icons/fa";
 
 const Contact = () => {
-  return (
-    <section id="contact" className="py-20 bg-[#111827] text-white px-6">
-      <div className="max-w-5xl mx-auto">
+  const form = useRef();
+  const [loading, setLoading] = useState(false);
 
-        <h2 className="text-4xl font-bold text-center text-cyan-400 mb-12">
-          Contact Me
+  const sendEmail = (e) => {
+    e.preventDefault();
+
+    setLoading(true);
+
+    emailjs
+      .sendForm(
+        "service_b77vlo7",
+        "template_3s85f1v",
+        form.current,
+        "KduNPNBJHzSvrsjI8"
+      )
+      .then(() => {
+        alert("✅ Message Sent Successfully!");
+        form.current.reset();
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error(error);
+        alert("❌ Failed to send message.");
+        setLoading(false);
+      });
+  };
+
+  return (
+    <section
+      id="contact"
+      className="py-24 bg-gradient-to-b from-[#111827] via-[#0B1120] to-[#111827] text-white px-6"
+    >
+      <div className="max-w-6xl mx-auto">
+        <h2
+          data-aos="fade-down"
+          className="text-5xl font-extrabold text-center"
+        >
+          <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+            Contact Me
+          </span>
         </h2>
 
+        <p className="text-center text-gray-400 mt-5 mb-14 max-w-2xl mx-auto">
+          Have a project or job opportunity? Feel free to reach out. I'll be
+          happy to connect with you.
+        </p>
+
         <div className="grid md:grid-cols-2 gap-10">
+          {/* Left Card */}
+          <div
+            data-aos="fade-right"
+            className="bg-white/5 backdrop-blur-lg border border-cyan-500/20 rounded-3xl p-8 hover:border-cyan-400 hover:shadow-[0_0_30px_rgba(34,211,238,0.3)] transition"
+          >
+            <h3 className="text-2xl font-bold text-cyan-300 mb-8">
+              Get In Touch
+            </h3>
 
-          <div className="space-y-6">
+            <div className="space-y-7">
+              <div className="flex items-center gap-4">
+                <FaEnvelope className="text-cyan-400 text-2xl" />
+                <span>ravirajbhinge7@gmail.com</span>
+              </div>
 
-            <div className="flex items-center gap-4">
-              <FaEnvelope className="text-cyan-400 text-2xl" />
-              <p>ravirajbhinge7@gmail.com</p>
+              <div className="flex items-center gap-4">
+                <FaPhone className="text-cyan-400 text-2xl" />
+                <span>+91 7666995200</span>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <FaMapMarkerAlt className="text-cyan-400 text-2xl" />
+                <span>Maharashtra, India</span>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <FaGithub className="text-cyan-400 text-2xl" />
+                <a
+                  href="https://github.com/ravirajbhinge7-collab"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-cyan-400"
+                >
+                  GitHub Profile
+                </a>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <FaLinkedin className="text-cyan-400 text-2xl" />
+                <a
+                  href="https://www.linkedin.com/in/mr-raviraj-bhinge-0b9007416"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-cyan-400"
+                >
+                  LinkedIn Profile
+                </a>
+              </div>
             </div>
-
-            <div className="flex items-center gap-4">
-              <FaPhone className="text-cyan-400 text-2xl" />
-              <p>+91 7666995200</p>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <FaGithub className="text-cyan-400 text-2xl" />
-              <a
-                href="https://github.com/ravirajbhinge7-collab"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-cyan-400"
-              >
-                github.com/ravirajbhinge7-collab
-              </a>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <FaLinkedin className="text-cyan-400 text-2xl" />
-              <a
-                href="https://www.linkedin.com/in/mr-raviraj-bhinge-0b9007416"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-cyan-400"
-              >
-                LinkedIn Profile
-              </a>
-            </div>
-
           </div>
 
-          <form className="space-y-4">
-
-            <input
-              type="text"
-              placeholder="Your Name"
-              className="w-full p-3 rounded-lg bg-[#0B1120] border border-cyan-400"
-            />
-
-            <input
-              type="email"
-              placeholder="Your Email"
-              className="w-full p-3 rounded-lg bg-[#0B1120] border border-cyan-400"
-            />
-
-            <textarea
-              rows="5"
-              placeholder="Your Message"
-              className="w-full p-3 rounded-lg bg-[#0B1120] border border-cyan-400"
-            ></textarea>
-
-            <button
-              className="bg-cyan-500 px-6 py-3 rounded-lg text-black font-semibold hover:bg-cyan-400"
+          {/* Right Card */}
+          <div
+            data-aos="fade-left"
+            className="bg-white/5 backdrop-blur-lg border border-cyan-500/20 rounded-3xl p-8 hover:border-cyan-400 hover:shadow-[0_0_30px_rgba(34,211,238,0.3)] transition"
+          >
+            <form
+              ref={form}
+              onSubmit={sendEmail}
+              className="space-y-5"
             >
-              Send Message
-            </button>
+              <input
+                type="text"
+                name="from_name"
+                placeholder="Your Name"
+                required
+                className="w-full p-4 rounded-xl bg-[#0B1120] border border-cyan-500/30 focus:border-cyan-400 outline-none"
+              />
 
-          </form>
+              <input
+                type="email"
+                name="from_email"
+                placeholder="Your Email"
+                required
+                className="w-full p-4 rounded-xl bg-[#0B1120] border border-cyan-500/30 focus:border-cyan-400 outline-none"
+              />
 
+              <textarea
+                rows="6"
+                name="message"
+                placeholder="Your Message"
+                required
+                className="w-full p-4 rounded-xl bg-[#0B1120] border border-cyan-500/30 focus:border-cyan-400 outline-none resize-none"
+              />
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full flex items-center justify-center gap-3 bg-cyan-500 text-black font-bold py-4 rounded-xl hover:bg-cyan-400 transition disabled:opacity-70"
+              >
+                <FaPaperPlane />
+                {loading ? "Sending..." : "Send Message"}
+              </button>
+            </form>
+          </div>
         </div>
-
       </div>
     </section>
   );
