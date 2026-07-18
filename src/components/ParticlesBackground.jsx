@@ -1,6 +1,6 @@
 import { useCallback } from "react";
-import Particles from "react-tsparticles";
-import { loadSlim } from "tsparticles-slim";
+import Particles from "@tsparticles/react";
+import { loadSlim } from "@tsparticles/slim";
 
 const ParticlesBackground = () => {
   const particlesInit = useCallback(async (engine) => {
@@ -11,6 +11,7 @@ const ParticlesBackground = () => {
     <Particles
       id="tsparticles"
       init={particlesInit}
+      className="absolute inset-0"
       options={{
         fullScreen: {
           enable: false,
@@ -21,6 +22,7 @@ const ParticlesBackground = () => {
           },
         },
         fpsLimit: 60,
+        detectRetina: true,
         particles: {
           number: {
             value: 50,
@@ -46,9 +48,7 @@ const ParticlesBackground = () => {
             value: 3,
           },
         },
-        detectRetina: true,
       }}
-      className="absolute inset-0"
     />
   );
 };
