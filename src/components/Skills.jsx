@@ -63,14 +63,14 @@ const Skills = () => {
               key={index}
               data-aos="zoom-in"
               data-aos-delay={index * 100}
-              className="group bg-white/5 backdrop-blur-lg border border-cyan-500/20 rounded-3xl p-6 flex flex-col items-center justify-center hover:border-cyan-400 hover:-translate-y-3 hover:shadow-[0_0_30px_rgba(34,211,238,0.35)] transition-all duration-500"
+              className="group h-48 bg-white/5 backdrop-blur-lg border border-cyan-500/20 rounded-3xl p-6 flex flex-col items-center justify-center hover:border-cyan-400 hover:-translate-y-3 hover:scale-105 hover:shadow-[0_0_30px_rgba(34,211,238,0.35)] transition-all duration-500"
             >
 
               <div className="transition-transform duration-500 group-hover:scale-125 group-hover:rotate-6">
                 {skill.icon}
               </div>
 
-              <h3 className="mt-5 font-semibold text-center text-gray-200 group-hover:text-cyan-300 transition">
+              <h3 className="mt-5 text-lg font-semibold text-center text-gray-200 group-hover:text-cyan-300 transition-all duration-300">
                 {skill.name}
               </h3>
 

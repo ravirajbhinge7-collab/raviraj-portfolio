@@ -62,11 +62,20 @@ const Contact = () => {
           {/* Left Card */}
           <div
             data-aos="fade-right"
-            className="bg-white/5 backdrop-blur-lg border border-cyan-500/20 rounded-3xl p-8 hover:border-cyan-400 hover:shadow-[0_0_30px_rgba(34,211,238,0.3)] transition"
+            className="bg-white/5 backdrop-blur-xl border border-cyan-500/20 rounded-3xl p-8 hover:border-cyan-400 hover:-translate-y-2 hover:shadow-[0_0_35px_rgba(34,211,238,0.35)] transition-all duration-500"
           >
             <h3 className="text-2xl font-bold text-cyan-300 mb-8">
               Get In Touch
             </h3>
+            <div className="mb-8 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 p-4">
+           <p className="text-cyan-300 font-semibold">
+          🟢 Currently Available for Full-Time Opportunities
+        </p>
+
+        <p className="text-gray-400 text-sm mt-2">
+        Open to Full Stack Java Developer, React Developer and Spring Boot Developer roles.
+       </p>
+      </div>
 
             <div className="space-y-7">
               <div className="flex items-center gap-4">
@@ -133,7 +142,7 @@ const Contact = () => {
                 name="from_email"
                 placeholder="Your Email"
                 required
-                className="w-full p-4 rounded-xl bg-[#0B1120] border border-cyan-500/30 focus:border-cyan-400 outline-none"
+                className="w-full p-4 rounded-xl bg-[#0B1120] border border-cyan-500/30 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/30 outline-none transition-all duration-300"
               />
 
               <textarea
@@ -141,13 +150,13 @@ const Contact = () => {
                 name="message"
                 placeholder="Your Message"
                 required
-                className="w-full p-4 rounded-xl bg-[#0B1120] border border-cyan-500/30 focus:border-cyan-400 outline-none resize-none"
+                className="w-full p-4 rounded-xl bg-[#0B1120] border border-cyan-500/30 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/30 outline-none transition-all duration-300"
               />
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex items-center justify-center gap-3 bg-cyan-500 text-black font-bold py-4 rounded-xl hover:bg-cyan-400 transition disabled:opacity-70"
+                className="w-full flex items-center justify-center gap-3 bg-cyan-500 text-black font-bold py-4 rounded-xl hover:bg-cyan-400 hover:scale-105 hover:shadow-[0_0_25px_rgba(34,211,238,0.45)] transition-all duration-300 disabled:opacity-70"
               >
                 <FaPaperPlane />
                 {loading ? "Sending..." : "Send Message"}

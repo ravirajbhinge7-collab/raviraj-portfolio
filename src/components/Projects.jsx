@@ -89,15 +89,23 @@ const Projects = () => {
           {filteredProjects.map((project, index) => (
             <div
               key={index}
-              className="group rounded-3xl overflow-hidden bg-white/5 backdrop-blur-lg border border-cyan-500/20 hover:border-cyan-400 hover:-translate-y-3 transition-all duration-500 hover:shadow-[0_0_35px_rgba(34,211,238,0.35)]"
+              className="group h-full flex flex-col rounded-3xl overflow-hidden bg-white/5 backdrop-blur-lg border border-cyan-500/20 hover:border-cyan-400 hover:-translate-y-3 hover:scale-[1.02] transition-all duration-500 hover:shadow-[0_0_35px_rgba(34,211,238,0.35)]"
             >
-              <div className="overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-56 object-cover transition duration-700 group-hover:scale-110"
-                />
-              </div>
+               <div className="relative overflow-hidden">
+  <img
+    src={project.image}
+    alt={project.title}
+    className="w-full h-56 object-cover transition duration-700 group-hover:scale-110"
+  />
+
+  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-transparent opacity-70"></div>
+
+  {index === 0 && (
+    <span className="absolute top-4 left-4 bg-cyan-400 text-black px-3 py-1 rounded-full text-xs font-bold shadow-lg">
+      ⭐ Featured
+    </span>
+  )}
+</div>
 
               <div className="p-6 flex flex-col h-full">
                 <div className="flex justify-between items-center mb-3">
