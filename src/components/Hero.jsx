@@ -90,7 +90,7 @@ const Hero = () => {
             </a>
 
             <a
-              href="/resume.pdf"
+              href="/resume.pdf.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="px-8 py-4 rounded-xl border border-cyan-500/70 bg-white/5 backdrop-blur-md flex items-center gap-3 hover:bg-cyan-500 hover:text-black hover:border-cyan-400 hover:-translate-y-1 hover:scale-105 transition-all duration-300"
